@@ -294,10 +294,13 @@ Each mapped result includes `catalogUrl`, `doiUrl`, and `ezproxyDoiUrl` (the lat
 A bundled skill, `neu-literature-review`, teaches an agent the whole literature-review workflow with these tools: searching with combined filters, triaging by abstract, fetching full text, and being honest when the full text is not retrieved. Install it with:
 
 ```sh
-npx skills add sohampatwardhan/NEU-OneSearch-MCP --skill neu-literature-review
+npx skills add sohampatwardhan/NEU-OneSearch-MCP -g --skill neu-literature-review
+
+# later: pull the latest version
+npx skills update -g
 ```
 
-Add `-a <agent>` to target one agent or `-g` to install globally. The `skills` CLI needs Node 22.20 or later; that is a requirement of the CLI, not of this server.
+`-g` installs it for every agent you have installed; add `-a <agent>` to target only some. The CLI records the source, so `npx skills update` keeps the skill current. The `skills` CLI needs Node 22.20 or later; that is a requirement of the CLI, not of this server.
 
 ## Development
 
